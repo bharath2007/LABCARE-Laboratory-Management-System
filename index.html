@@ -5,13 +5,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LABCARE | Dashboard</title>
-
     <link rel="stylesheet" href="styles.css">
 
     <style>
-        /* Dashboard welcome */
         .dashboard-welcome {
             margin-bottom: 28px;
         }
@@ -26,7 +23,6 @@
             margin-top: 6px;
         }
 
-        /* Statistics cards */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -53,14 +49,12 @@
             color: #203448;
         }
 
-        /* Dashboard layout */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 22px;
         }
 
-        /* Quick actions */
         .quick-links {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -81,7 +75,6 @@
             background: #dff0ef;
         }
 
-        /* Recent orders */
         .dashboard-table {
             margin-top: 12px;
         }
@@ -90,7 +83,6 @@
             white-space: nowrap;
         }
 
-        /* Responsive */
         @media (max-width: 850px) {
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -102,10 +94,7 @@
         }
 
         @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
+            .stats-grid,
             .quick-links {
                 grid-template-columns: 1fr;
             }
@@ -115,11 +104,8 @@
 
 <body>
 
-    <!-- Navigation Bar -->
     <header class="navbar">
-
         <div class="logo">LABCARE</div>
-
         <nav>
             <a href="index.html" class="active">Dashboard</a>
             <a href="patients.html">Patients</a>
@@ -128,23 +114,15 @@
             <a href="samples.html">Samples</a>
             <a href="reports.html">Reports</a>
         </nav>
-
     </header>
 
     <main class="container">
 
-        <!-- Welcome Section -->
         <section class="dashboard-welcome">
-
             <h1>Dashboard</h1>
-
-            <p>
-                Welcome to LABCARE Laboratory Management System.
-            </p>
-
+            <p>Welcome to LABCARE Laboratory Management System.</p>
         </section>
 
-        <!-- Statistics Cards -->
         <section class="stats-grid">
 
             <div class="stat-card">
@@ -169,18 +147,13 @@
 
         </section>
 
-        <!-- Dashboard Content -->
         <section class="dashboard-grid">
 
-            <!-- Recent Orders -->
             <div class="card">
-
                 <h2>Recent Test Orders</h2>
 
                 <div class="table-wrapper">
-
                     <table class="dashboard-table">
-
                         <thead>
                             <tr>
                                 <th>Order ID</th>
@@ -192,50 +165,24 @@
                         </thead>
 
                         <tbody id="recentOrders">
-
                             <tr>
-                                <td colspan="5">
-                                    Loading recent orders...
-                                </td>
+                                <td colspan="5">Loading recent orders...</td>
                             </tr>
-
                         </tbody>
-
                     </table>
-
                 </div>
-
             </div>
 
-            <!-- Quick Actions -->
             <div class="card">
-
                 <h2>Quick Actions</h2>
 
                 <div class="quick-links">
-
-                    <a href="patients.html" class="quick-link">
-                        + Add Patient
-                    </a>
-
-                    <a href="tests.html" class="quick-link">
-                        + Add Test
-                    </a>
-
-                    <a href="orders.html" class="quick-link">
-                        + New Order
-                    </a>
-
-                    <a href="samples.html" class="quick-link">
-                        Manage Samples
-                    </a>
-
-                    <a href="reports.html" class="quick-link">
-                        View Reports
-                    </a>
-
+                    <a href="patients.html" class="quick-link">+ Add Patient</a>
+                    <a href="tests.html" class="quick-link">+ Add Test</a>
+                    <a href="orders.html" class="quick-link">+ New Order</a>
+                    <a href="samples.html" class="quick-link">Manage Samples</a>
+                    <a href="reports.html" class="quick-link">View Reports</a>
                 </div>
-
             </div>
 
         </section>
