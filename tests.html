@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Tests | LABCARE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">LAB<span>CARE</span></div>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="tests.html">Tests</a>
+        <a href="orders.html">Orders</a>
+        <a href="samples.html">Samples</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+    <button id="logoutBtn" class="secondary">Logout</button>
+</header>
+
+<main>
+    <h1>Diagnostic Test Management</h1>
+    <p class="muted">Add and manage laboratory tests.</p>
+
+    <div id="message" class="message" hidden></div>
+
+    <section class="panel">
+        <h2>Add New Test</h2>
+
+        <form id="testForm">
+
+            <div>
+                <label>Test Name</label>
+                <input type="text" id="test_name" required>
+            </div>
+
+            <div>
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Blood</option>
+                    <option>Urine</option>
+                    <option>Biochemistry</option>
+                    <option>Immunology</option>
+                    <option>Microbiology</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Price (₹)</label>
+                <input type="number" id="price" min="0" required>
+            </div>
+
+            <div>
+                <label>Sample Type</label>
+                <select id="sample_type" required>
+                    <option value="">Select Sample</option>
+                    <option>Blood</option>
+                    <option>Urine</option>
+                    <option>Saliva</option>
+                    <option>Stool</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <button type="submit">Add Test</button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="panel" style="margin-top:20px">
+
+        <h2>Available Tests</h2>
+
+        <input type="text"
+               id="searchTest"
+               placeholder="Search tests..."
+               style="max-width:300px">
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test ID</th>
+                        <th>Test Name</th>
+                        <th>Category</th>
+                        <th>Sample Type</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="testsBody"></tbody>
+            </table>
+        </div>
+
+    </section>
+</main>
+
+<script type="module" src="tests.js"></script>
+
+</body>
+</html>
