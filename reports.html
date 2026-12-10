@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabCare - Reports</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>LABCARE</h1>
+        <p>Laboratory Management System</p>
+    </header>
+
+    <main>
+        <h2>Diagnostic Reports</h2>
+        <p>Enter test results and manage completed reports.</p>
+
+        <section>
+            <h3>Enter Test Results</h3>
+
+            <form id="reportForm">
+
+                <label>Patient ID</label>
+                <input type="text" id="patientId" required>
+
+                <label>Test Order ID</label>
+                <input type="text" id="orderId">
+
+                <label>Test Name</label>
+                <input type="text" id="testName" required>
+
+                <label>Test Result</label>
+                <input type="text" id="result" required>
+
+                <label>Unit</label>
+                <input type="text" id="unit">
+
+                <label>Reference Range</label>
+                <input type="text" id="referenceRange">
+
+                <button type="submit">Save Report</button>
+
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section>
+            <h3>Completed Reports</h3>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search by patient ID"
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Test</th>
+                            <th>Result</th>
+                            <th>Unit</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="reports.js"></script>
+
+</body>
+</html>
