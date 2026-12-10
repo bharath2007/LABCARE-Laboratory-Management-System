@@ -1,3 +1,4 @@
+
 import { supabase, showMessage } from "./supabase.js";
 import "./common.js";
 
@@ -10,11 +11,10 @@ let availableTests = [];
 
 // Load registered patients
 async function loadPatients() {
-
     const { data, error } = await supabase
         .from("patients")
-        .select("id, full_name")
-        .order("full_name");
+        .select("id, name")
+        .order("name");
 
     if (error) {
         showMessage(error.message, "error");
@@ -24,12 +24,11 @@ async function loadPatients() {
     patientSelect.innerHTML =
         '<option value="">Choose Patient</option>';
 
-    data.forEach(patient => {
-
+    (data || []).forEach(patient => {
         const option = document.createElement("option");
 
         option.value = patient.id;
-        option.textContent = patient.full_name;
+        option.textContent = patient.name;
 
         patientSelect.appendChild(option);
     });
@@ -37,7 +36,6 @@ async function loadPatients() {
 
 // Load diagnostic tests
 async function loadTests() {
-
     const { data, error } = await supabase
         .from("diagnostic_tests")
         .select("id, test_name, sample_type")
@@ -54,7 +52,6 @@ async function loadTests() {
         '<option value="">Choose Test</option>';
 
     availableTests.forEach(test => {
-
         const option = document.createElement("option");
 
         option.value = test.id;
@@ -66,11 +63,18 @@ async function loadTests() {
 
 // Create test order
 orderForm.addEventListener("submit", async function(event) {
-
     event.preventDefault();
 
+    const patientId = patientSelect.value;
+    const testId = testSelect.value;
+
+    if (!patientId || !testId) {
+        showMessage("Please select a patient and test.", "error");
+        return;
+    }
+
     const selectedTest = availableTests.find(
-        test => test.id === testSelect.value
+        test => test.id === testId
     );
 
     if (!selectedTest) {
@@ -79,13 +83,13 @@ orderForm.addEventListener("submit", async function(event) {
     }
 
     const order = {
-        patient_id: patientSelect.value,
-        test_id: testSelect.value,
+        patient_id: patientId,
+        test_id: testId,
         priority: document.getElementById("priority").value,
         notes: document.getElementById("order_notes").value
     };
 
-    // Insert order into Supabase
+    // Insert order
     const { data, error } = await supabase
         .from("test_orders")
         .insert(order)
@@ -114,19 +118,19 @@ orderForm.addEventListener("submit", async function(event) {
             sampleError.message,
             "error"
         );
+
         return;
     }
 
-    showMessage("Order placed and sample generated successfully!");
+    showMessage("Order and sample created successfully!");
 
     orderForm.reset();
 
-    loadOrders();
+    await loadOrders();
 });
 
 // Display orders
 async function loadOrders() {
-
     const { data, error } = await supabase
         .from("test_orders")
         .select(`
@@ -134,7 +138,7 @@ async function loadOrders() {
             priority,
             status,
             created_at,
-            patients(full_name),
+            patients(name),
             diagnostic_tests(test_name)
         `)
         .order("created_at", { ascending: false });
@@ -146,37 +150,49 @@ async function loadOrders() {
 
     ordersBody.innerHTML = "";
 
-    if (data.length === 0) {
-        ordersBody.innerHTML = `
-            <tr>
-                <td colspan="6" class="empty">
-                    No orders found.
-                </td>
-            </tr>`;
+    if (!data || data.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = "No orders found.";
+
+        row.appendChild(cell);
+        ordersBody.appendChild(row);
+
         return;
     }
 
     data.forEach(order => {
-
         const row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${order.id.slice(0, 8)}</td>
-            <td>${order.patients?.full_name || "Unknown"}</td>
-            <td>${order.diagnostic_tests?.test_name || "Unknown"}</td>
-            <td>${order.priority}</td>
-            <td><span class="badge">${order.status}</span></td>
-            <td>${new Date(order.created_at).toLocaleDateString()}</td>
-        `;
+        const values = [
+            order.id.slice(0, 8),
+            order.patients?.name || "Unknown",
+            order.diagnostic_tests?.test_name || "Unknown",
+            order.priority,
+            order.status,
+            new Date(order.created_at).toLocaleDateString("en-IN")
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "-";
+            row.appendChild(cell);
+        });
 
         ordersBody.appendChild(row);
     });
 }
 
-// Initialize
-await Promise.all([
-    loadPatients(),
-    loadTests()
-]);
+// Initialize page
+async function initialize() {
+    await Promise.all([
+        loadPatients(),
+        loadTests()
+    ]);
 
-await loadOrders();
+    await loadOrders();
+}
+
+initialize();
